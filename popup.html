@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; width: 360px; padding: 12px; }
+    input, select, textarea, button { width: 100%; margin: 6px 0; padding: 8px; }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+    .mem { border: 1px solid #ddd; border-radius: 8px; padding: 8px; margin: 8px 0; }
+    .small { font-size: 12px; color: #555; }
+    .err { color: #b00020; }
+    .ok { color: #0a7a0a; }
+  </style>
+</head>
+<body>
+  <h3>Persona Vault</h3>
+
+  <div id="status" class="small"></div>
+
+  <label>Passphrase (required to unlock)</label>
+  <input id="pass" type="password" placeholder="Passphrase" />
+  <div class="row">
+    <button id="unlock">Unlock</button>
+    <button id="lock">Lock</button>
+  </div>
+
+  <hr />
+
+  <h4>Active Persona</h4>
+  <select id="activePersona">
+    <option value="work">work</option>
+    <option value="personal">personal</option>
+  </select>
+  
+  <hr />
+
+  <h4>Add Memory</h4>
+  <textarea id="text" rows="3" placeholder="e.g., Prefer concise bullet points."></textarea>
+  <div class="row">
+    <select id="type">
+      <option value="preference">preference</option>
+      <option value="fact">fact</option>
+      <option value="project">project</option>
+      <option value="constraint">constraint</option>
+    </select>
+    <select id="persona">
+      <option value="work">work</option>
+      <option value="personal">personal</option>
+    </select>
+  </div>
+  <select id="sens">
+    <option value="low">sensitivity: low</option>
+    <option value="med">sensitivity: med</option>
+    <option value="high">sensitivity: high</option>
+  </select>
+  <button id="add">Save memory</button>
+
+  <hr />
+  <h4>Memory List</h4>
+  <div class="row">
+    <button id="refresh">Refresh list</button>
+    <button id="toggleGemini">Toggle Injection</button>
+  </div>
+
+  <div id="msg" class="small"></div>
+
+  <div id="list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
